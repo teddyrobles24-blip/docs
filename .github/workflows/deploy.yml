@@ -35,11 +35,11 @@ jobs:
       - run: pnpm build
 
       - name: Deploy
-        if: github.event_name == 'push'
+        if: github.event_name == 'push' && secrets.CLOUDFLARE_API_TOKEN != '' && vars.CLOUDFLARE_ACCOUNT_ID != ''
         run: pnpm exec wrangler deploy
 
       - name: Upload preview
-        if: github.event_name == 'pull_request'
+        if: github.event_name == 'pull_request' && secrets.CLOUDFLARE_API_TOKEN != '' && vars.CLOUDFLARE_ACCOUNT_ID != ''
         id: preview
         # An explicit `shell: bash` adds -o pipefail, so tee cannot hide a wrangler failure
         shell: bash
